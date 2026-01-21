@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walkable Bites | Curated Dining Within Reach</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Hero Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">W</span>
+                    <span class="logo-text">Walkable Bites</span>
+                </div>
+                <p class="tagline">Curated dining experiences within walking distance</p>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-inner">
+                    <div class="address-input-container">
+                        <label for="address-input">Location</label>
+                        <div class="input-wrapper">
+                            <input
+                                type="text"
+                                id="address-input"
+                                placeholder="Enter your address"
+                                autocomplete="off"
+                            >
+                            <button id="locate-btn" title="Use my current location">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div id="address-suggestions" class="suggestions-dropdown"></div>
+                    </div>
+
+                    <div class="distance-control">
+                        <label>Walking Distance</label>
+                        <div class="distance-display">
+                            <span id="distance-value">0.5</span>
+                            <span class="distance-unit">miles</span>
+                        </div>
+                        <div class="slider-container">
+                            <input
+                                type="range"
+                                id="distance-slider"
+                                min="0.1"
+                                max="1.0"
+                                step="0.1"
+                                value="0.5"
+                            >
+                            <div class="slider-track"></div>
+                        </div>
+                        <div class="slider-labels">
+                            <span>0.1</span>
+                            <span>0.5</span>
+                            <span>1.0</span>
+                        </div>
+                    </div>
+
+                    <button id="search-btn" class="search-button">
+                        <span>Discover</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Map Section -->
+            <div class="map-section">
+                <div id="map"></div>
+                <div class="map-overlay-gradient"></div>
+            </div>
+
+            <!-- Results Panel -->
+            <aside class="results-panel">
+                <div class="results-header">
+                    <div class="results-title">
+                        <h2>Nearby</h2>
+                        <span id="results-count" class="results-badge">0</span>
+                    </div>
+                    <div class="results-controls">
+                        <select id="sort-select">
+                            <option value="rank">Recommended</option>
+                            <option value="rating">Top Rated</option>
+                            <option value="distance">Closest</option>
+                            <option value="reviews">Most Popular</option>
+                            <option value="price-low">$ to $$$$</option>
+                            <option value="price-high">$$$$ to $</option>
+                        </select>
+                        <button id="filter-btn" class="icon-button" title="Filters">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="4" y1="6" x2="20" y2="6"/>
+                                <line x1="8" y1="12" x2="20" y2="12"/>
+                                <line x1="12" y1="18" x2="20" y2="18"/>
+                                <circle cx="6" cy="12" r="2" fill="currentColor"/>
+                                <circle cx="10" cy="18" r="2" fill="currentColor"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filter Panel -->
+                <div id="filter-panel" class="filter-panel hidden">
+                    <div class="filter-header">
+                        <h3>Refine Results</h3>
+                        <button id="close-filters" class="close-btn">&times;</button>
+                    </div>
+                    <div class="filter-body">
+                        <div class="filter-section">
+                            <h4>Cuisine</h4>
+                            <div id="category-filters" class="filter-grid"></div>
+                        </div>
+                        <div class="filter-section">
+                            <h4>Price Range</h4>
+                            <div class="price-filters">
+                                <label class="price-option"><input type="checkbox" name="price" value="1" checked><span>$</span></label>
+                                <label class="price-option"><input type="checkbox" name="price" value="2" checked><span>$$</span></label>
+                                <label class="price-option"><input type="checkbox" name="price" value="3" checked><span>$$$</span></label>
+                                <label class="price-option"><input type="checkbox" name="price" value="4" checked><span>$$$$</span></label>
+                            </div>
+                        </div>
+                        <div class="filter-section">
+                            <h4>Minimum Rating</h4>
+                            <div class="rating-select">
+                                <select id="min-rating">
+                                    <option value="0">Any Rating</option>
+                                    <option value="3">3.0+</option>
+                                    <option value="3.5">3.5+</option>
+                                    <option value="4">4.0+</option>
+                                    <option value="4.5">4.5+</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="apply-filters" class="apply-btn">Apply Filters</button>
+                </div>
+
+                <!-- Restaurant List -->
+                <div id="restaurant-list" class="restaurant-list">
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                                <circle cx="12" cy="9" r="2.5"/>
+                            </svg>
+                        </div>
+                        <h3>Discover Your Neighborhood</h3>
+                        <p>Enter an address to explore curated dining options within walking distance.</p>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay hidden">
+            <div class="loader">
+                <div class="loader-ring"></div>
+                <div class="loader-ring"></div>
+                <div class="loader-ring"></div>
+            </div>
+            <p>Curating your dining options...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
