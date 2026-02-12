@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malik Bryant | Personal Trainer & Rugby Athlete</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ==============================
+           CSS RESET & VARIABLES
+        ============================== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #e63946;
+            --primary-dark: #b82e3a;
+            --dark: #0d1117;
+            --darker: #080b10;
+            --card: #161b22;
+            --card-hover: #1c222b;
+            --text: #f0f6fc;
+            --text-muted: #8b949e;
+            --accent: #e63946;
+            --gradient-hero: linear-gradient(135deg, #0d1117 0%, #1a1a2e 50%, #16213e 100%);
+            --font-display: 'Oswald', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ==============================
+           NAVIGATION
+        ============================== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(13, 17, 23, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(230, 57, 70, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.6rem 2rem;
+            background: rgba(13, 17, 23, 0.95);
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .nav-logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: var(--text);
+            transition: all 0.3s ease;
+        }
+
+        /* ==============================
+           HERO SECTION
+        ============================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-hero);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(230, 57, 70, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(230, 57, 70, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        .hero-tag {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            border: 1px solid rgba(230, 57, 70, 0.3);
+            padding: 0.5rem 1.5rem;
+            border-radius: 2px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3.5rem, 10vw, 7rem);
+            font-weight: 700;
+            line-height: 0.95;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 .highlight {
+            color: var(--primary);
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 550px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: bob 2s ease-in-out infinite;
+        }
+
+        @keyframes bob {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        .scroll-indicator .line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--primary), transparent);
+        }
+
+        /* ==============================
+           SECTION COMMON STYLES
+        ============================== */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header .label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 1rem auto 0;
+            font-weight: 300;
+        }
+
+        /* ==============================
+           ABOUT SECTION
+        ============================== */
+        #about {
+            background: var(--darker);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image-placeholder {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: linear-gradient(135deg, var(--card), var(--card-hover));
+            border: 1px solid rgba(230, 57, 70, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image-placeholder::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary);
+        }
+
+        .about-text .label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .about-text h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            display: block;
+        }
+
+        /* ==============================
+           SERVICES SECTION
+        ============================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            background: var(--card-hover);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .service-price {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: var(--primary);
+        }
+
+        /* ==============================
+           RUGBY / ATHLETE SECTION
+        ============================== */
+        #rugby {
+            background: var(--darker);
+            position: relative;
+        }
+
+        .rugby-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .rugby-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .rugby-text .label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .rugby-text h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .rugby-text p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+
+        .achievements {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .achievements li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .achievements li .marker {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .rugby-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .highlight-card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .highlight-card:hover {
+            border-color: rgba(230, 57, 70, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .highlight-card .icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .highlight-card h4 {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* ==============================
+           PHILOSOPHY / APPROACH SECTION
+        ============================== */
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .philosophy-item {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.3s ease;
+        }
+
+        .philosophy-item:hover {
+            border-color: rgba(230, 57, 70, 0.2);
+        }
+
+        .philosophy-number {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            font-weight: 700;
+            color: rgba(230, 57, 70, 0.15);
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .philosophy-item h3 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .philosophy-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* ==============================
+           TESTIMONIALS
+        ============================== */
+        #testimonials {
+            background: var(--darker);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 2.5rem;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '\201C';
+            font-family: var(--font-display);
+            font-size: 5rem;
+            color: rgba(230, 57, 70, 0.15);
+            position: absolute;
+            top: 0.5rem;
+            left: 1.5rem;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            color: var(--text-muted);
+            font-style: italic;
+            line-height: 1.8;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            font-family: var(--font-display);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+        }
+
+        .testimonial-role {
+            color: var(--primary);
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            margin-top: 0.25rem;
+        }
+
+        /* ==============================
+           CONTACT / CTA SECTION
+        ============================== */
+        #contact {
+            background: linear-gradient(135deg, var(--dark) 0%, #1a1a2e 100%);
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact-content .label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .contact-content h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-content p {
+            color: var(--text-muted);
+            font-weight: 300;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 1rem;
+            text-align: left;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+            outline: none;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            border-color: var(--primary);
+        }
+
+        .contact-form textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .contact-form select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238b949e' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+        }
+
+        .contact-form select option {
+            background: var(--card);
+            color: var(--text);
+        }
+
+        .contact-form .btn {
+            width: 100%;
+            justify-self: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .social-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+        }
+
+        /* ==============================
+           FOOTER
+        ============================== */
+        footer {
+            background: var(--darker);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* ==============================
+           RESPONSIVE DESIGN
+        ============================== */
+        @media (max-width: 968px) {
+            .about-grid,
+            .rugby-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-image {
+                order: -1;
+            }
+
+            .philosophy-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-row {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(13, 17, 23, 0.98);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid rgba(230, 57, 70, 0.15);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero h1 {
+                letter-spacing: 0;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .rugby-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .social-links {
+                flex-wrap: wrap;
+                gap: 1.5rem;
+            }
+        }
+
+        /* ==============================
+           ANIMATIONS
+        ============================== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="nav-logo">Malik<span>.</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Training</a></li>
+            <li><a href="#rugby">Rugby</a></li>
+            <li><a href="#philosophy">Approach</a></li>
+            <li><a href="#testimonials">Results</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-tag">Personal Trainer &bull; Rugby Athlete &bull; Endurance Competitor</div>
+            <h1>
+                Malik
+                <span class="highlight">Bryant</span>
+            </h1>
+            <p class="hero-subtitle">
+                Athlete-tested training forged on the rugby pitch and the marathon course.
+                Build strength, speed, and resilience that translates to every part of your life.
+            </p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Start Training</a>
+                <a href="#about" class="btn btn-outline">My Story</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-container">
+            <div class="about-grid">
+                <div class="about-image fade-in">
+                    <div class="about-image-placeholder">
+                        <!-- Replace with your photo: <img src="your-photo.jpg" alt="Malik Bryant"> -->
+                        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="rgba(230,57,70,0.3)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="about-text fade-in">
+                    <span class="label">About Me</span>
+                    <h2>Built by Sport.<br>Driven by Purpose.</h2>
+                    <p>
+                        I'm Malik Bryant &mdash; a personal trainer, rugby athlete, and endurance competitor
+                        based out of the training world. Originally from Miami, FL, I've spent years
+                        competing at the highest club levels with the Denver Barbarians Rugby Football Club
+                        and pushing my own limits in triathlons, marathons, and IRONMAN events.
+                    </p>
+                    <p>
+                        My training philosophy is built on what I've learned through real competition:
+                        explosive power from the rugby pitch, mental toughness from endurance racing,
+                        and functional strength that actually performs. I don't train people for the mirror
+                        &mdash; I train them for life.
+                    </p>
+                    <div class="stats-row">
+                        <div class="stat">
+                            <span class="stat-number">10+</span>
+                            <span class="stat-label">Years Training</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">500+</span>
+                            <span class="stat-label">Clients Trained</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">3</span>
+                            <span class="stat-label">IRONMAN Races</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <span class="label">What I Offer</span>
+                <h2>Training Programs</h2>
+                <p>Every program is built around athletic performance, functional strength, and real-world results.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <span class="service-icon">&#9889;</span>
+                    <h3>1-on-1 Personal Training</h3>
+                    <p>
+                        Fully customized sessions designed around your goals, body, and schedule.
+                        Whether you're training for sport, building a foundation, or leveling up
+                        &mdash; every rep has a purpose.
+                    </p>
+                    <div class="service-price">Starting at $100 / Session</div>
+                </div>
+                <div class="service-card fade-in">
+                    <span class="service-icon">&#127947;</span>
+                    <h3>Athletic Performance</h3>
+                    <p>
+                        Sport-specific training for rugby players, endurance athletes, and competitors.
+                        Explosive speed, agility, power development, and injury prevention built from
+                        real game experience.
+                    </p>
+                    <div class="service-price">Starting at $120 / Session</div>
+                </div>
+                <div class="service-card fade-in">
+                    <span class="service-icon">&#128170;</span>
+                    <h3>Endurance Coaching</h3>
+                    <p>
+                        Triathlon, marathon, and IRONMAN prep from someone who's been through
+                        the pain cave. Structured training blocks, race-day strategy, and
+                        the mental game that gets you to the finish line.
+                    </p>
+                    <div class="service-price">Starting at $200 / Month</div>
+                </div>
+                <div class="service-card fade-in">
+                    <span class="service-icon">&#128205;</span>
+                    <h3>Online Programming</h3>
+                    <p>
+                        Train on your schedule with a fully customized program delivered weekly.
+                        Includes video breakdowns, check-ins, and program adjustments based on
+                        your progress.
+                    </p>
+                    <div class="service-price">Starting at $150 / Month</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rugby Section -->
+    <section id="rugby">
+        <div class="section-container">
+            <div class="rugby-content">
+                <div class="rugby-text fade-in">
+                    <span class="label">On the Pitch</span>
+                    <h2>Rugby Is Where<br>It All Started</h2>
+                    <p>
+                        Rugby shaped me as an athlete and as a trainer. The speed, the physicality,
+                        the mental demands &mdash; there's no sport that prepares you for life quite like it.
+                        I've had the honor of competing with the Denver Barbarians, one of the most
+                        competitive club sides in the country.
+                    </p>
+                    <p>
+                        Known for explosive pace and full-field tries in 7s rugby, I bring that same
+                        intensity and competitive fire to every training session. When you train with me,
+                        you train with an athlete who still competes.
+                    </p>
+                    <ul class="achievements">
+                        <li><span class="marker"></span> Denver Barbarians Rugby Football Club</li>
+                        <li><span class="marker"></span> Club 7s National Championship Roster</li>
+                        <li><span class="marker"></span> Multiple IRONMAN &amp; Triathlon Finisher</li>
+                        <li><span class="marker"></span> Marathon Runner &amp; Endurance Athlete</li>
+                        <li><span class="marker"></span> Miami, FL Native</li>
+                    </ul>
+                </div>
+                <div class="rugby-highlights fade-in">
+                    <div class="highlight-card">
+                        <div class="icon">&#127944;</div>
+                        <h4>7s Specialist</h4>
+                        <p>Full-field tries and blistering pace on the national 7s circuit</p>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="icon">&#9889;</div>
+                        <h4>Explosive Speed</h4>
+                        <p>Game-breaking acceleration that changes the scoreboard</p>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="icon">&#127942;</div>
+                        <h4>Club Nationals</h4>
+                        <p>Selected for the Denver Barbarians top side at nationals</p>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="icon">&#128293;</div>
+                        <h4>IRONMAN</h4>
+                        <p>Rugby player turned endurance machine &mdash; triathlon &amp; marathon competitor</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section id="philosophy">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <span class="label">My Approach</span>
+                <h2>How I Train</h2>
+                <p>Three principles forged through years of competitive sport and real-world coaching.</p>
+            </div>
+            <div class="philosophy-grid">
+                <div class="philosophy-item fade-in">
+                    <div class="philosophy-number">01</div>
+                    <h3>Athlete Mindset</h3>
+                    <p>
+                        You don't need to be a pro athlete to train like one. Every client gets treated
+                        like a competitor &mdash; with purpose, structure, and accountability baked into
+                        every session.
+                    </p>
+                </div>
+                <div class="philosophy-item fade-in">
+                    <div class="philosophy-number">02</div>
+                    <h3>Functional Power</h3>
+                    <p>
+                        I build strength that translates. Movements that make you faster, more resilient,
+                        and harder to break &mdash; on the field, on the road, and in everyday life.
+                    </p>
+                </div>
+                <div class="philosophy-item fade-in">
+                    <div class="philosophy-number">03</div>
+                    <h3>No Shortcuts</h3>
+                    <p>
+                        Real results come from consistent, honest work. I'll push you further than you
+                        thought possible, but every step will be earned. That's the only way it lasts.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <span class="label">Client Results</span>
+                <h2>What They Say</h2>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card fade-in">
+                    <p class="testimonial-text">
+                        "Malik doesn't just train your body &mdash; he trains your mind. As a former
+                        non-athlete, I never thought I'd feel this strong or this confident.
+                        He changed the way I see fitness entirely."
+                    </p>
+                    <div class="testimonial-author">Jordan M.</div>
+                    <div class="testimonial-role">Online Coaching Client</div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <p class="testimonial-text">
+                        "Training with an actual competitive athlete is a completely different experience.
+                        Malik brings an energy and knowledge to sessions that I've never gotten from
+                        any other trainer."
+                    </p>
+                    <div class="testimonial-author">Sarah T.</div>
+                    <div class="testimonial-role">1-on-1 Training Client</div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <p class="testimonial-text">
+                        "I came to Malik to prep for my first triathlon and ended up finishing
+                        an IRONMAN 18 months later. His endurance coaching is next level.
+                        He knows the race because he's lived it."
+                    </p>
+                    <div class="testimonial-author">Devon R.</div>
+                    <div class="testimonial-role">Endurance Coaching Client</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-container">
+            <div class="contact-content">
+                <span class="label">Let's Work</span>
+                <h2>Start Your<br>Transformation</h2>
+                <p>
+                    Ready to train with an athlete who practices what he preaches?
+                    Fill out the form below and I'll get back to you within 24 hours.
+                </p>
+                <form class="contact-form" onsubmit="handleSubmit(event)">
+                    <div class="form-row">
+                        <input type="text" placeholder="First Name" required>
+                        <input type="text" placeholder="Last Name" required>
+                    </div>
+                    <input type="email" placeholder="Email Address" required>
+                    <input type="tel" placeholder="Phone Number">
+                    <select required>
+                        <option value="" disabled selected>Select a Program</option>
+                        <option value="personal">1-on-1 Personal Training</option>
+                        <option value="athletic">Athletic Performance</option>
+                        <option value="endurance">Endurance Coaching</option>
+                        <option value="online">Online Programming</option>
+                    </select>
+                    <textarea placeholder="Tell me about your goals..."></textarea>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/maliklbryant/" target="_blank" rel="noopener noreferrer">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        Instagram
+                    </a>
+                    <a href="mailto:malik@example.com">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Malik Bryant. All rights reserved. | Built with grit.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for nav links & close mobile menu
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // Scroll-triggered fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Form submission handler
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('.btn');
+            btn.textContent = 'MESSAGE SENT!';
+            btn.style.background = '#22c55e';
+            setTimeout(() => {
+                btn.textContent = 'SEND MESSAGE';
+                btn.style.background = '';
+                e.target.reset();
+            }, 3000);
+        }
+    </script>
+
+</body>
+</html>
